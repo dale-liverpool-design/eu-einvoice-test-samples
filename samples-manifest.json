@@ -1,0 +1,170 @@
+{
+  "schema_version": "1.0",
+  "name": "EU e-invoice test samples",
+  "description": "Fictional EN 16931 e-invoice samples for software testing.",
+  "license": "MIT",
+  "notice": {
+    "en": "All companies, contacts and bank details are fictional. Use these files only for testing; do not submit them as real invoices or make payments to them.",
+    "de": "Alle Unternehmen, Kontakte und Bankdaten sind fiktiv. Verwenden Sie diese Dateien nur zu Testzwecken; reichen Sie sie nicht als echte Rechnungen ein und leisten Sie keine Zahlungen darauf.",
+    "fr": "Toutes les entreprises, coordonnées et données bancaires sont fictives. Utilisez ces fichiers uniquement à des fins de test ; ne les transmettez pas comme de véritables factures et n’effectuez aucun paiement."
+  },
+  "samples": [
+    {
+      "id": "xrechnung-3.0.2-ubl",
+      "filename": "sample-xrechnung-3.0.2-ubl.xml",
+      "display_title": "XRechnung 3.0.2 sample (UBL 2.1)",
+      "display_title_i18n": {
+        "en": "XRechnung 3.0.2 sample (UBL 2.1)",
+        "de": "XRechnung 3.0.2 Beispiel (UBL 2.1)",
+        "fr": "Exemple XRechnung 3.0.2 (UBL 2.1)"
+      },
+      "standard": "XRechnung",
+      "version": "3.0.2",
+      "profile": "XRechnung 3.0.2 (EN 16931 CIUS)",
+      "syntax": "UBL 2.1",
+      "media_type": "application/xml",
+      "specification_id": "urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0",
+      "description": {
+        "en": "German XRechnung 3.0.2 invoice in UBL 2.1 between fictional companies, with a buyer reference, seller contact details, SEPA payment and VAT at 7% and 19%.",
+        "de": "Deutsche XRechnung 3.0.2 im UBL-2.1-Format zwischen fiktiven Unternehmen, mit Käuferreferenz, Kontaktdaten des Verkäufers, SEPA-Zahlung sowie 7 % und 19 % Umsatzsteuer.",
+        "fr": "Facture allemande XRechnung 3.0.2 au format UBL 2.1 entre entreprises fictives, avec référence acheteur, coordonnées du vendeur, paiement SEPA et TVA à 7 % et 19 %."
+      },
+      "byte_size": 9682,
+      "sha256": "06ab2e166bc132585e19248eef44b0a22fb2a220a2bc337b533883a9d36af2ae",
+      "download_url": "https://xmlinvoiceconverter.com/downloads/sample-xrechnung-3.0.2-ubl.xml",
+      "validator_url": "https://xmlinvoiceconverter.com/xrechnung-validator/?sample=xrechnung-3.0.2-ubl",
+      "path": "samples/sample-xrechnung-3.0.2-ubl.xml"
+    },
+    {
+      "id": "xrechnung-3.0.2-cii",
+      "filename": "sample-xrechnung-3.0.2-cii.xml",
+      "display_title": "XRechnung 3.0.2 sample (UN/CEFACT CII D16B)",
+      "display_title_i18n": {
+        "en": "XRechnung 3.0.2 sample (UN/CEFACT CII D16B)",
+        "de": "XRechnung 3.0.2 Beispiel (UN/CEFACT CII D16B)",
+        "fr": "Exemple XRechnung 3.0.2 (UN/CEFACT CII D16B)"
+      },
+      "standard": "XRechnung",
+      "version": "3.0.2",
+      "profile": "XRechnung 3.0.2 (EN 16931 CIUS)",
+      "syntax": "UN/CEFACT CII D16B",
+      "media_type": "application/xml",
+      "specification_id": "urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0",
+      "description": {
+        "en": "The same fictional German XRechnung 3.0.2 invoice encoded as UN/CEFACT CII D16B, useful for comparing the two XRechnung syntaxes.",
+        "de": "Dieselbe fiktive deutsche XRechnung 3.0.2 als UN/CEFACT CII D16B, ideal zum Vergleich der beiden XRechnung-Syntaxen.",
+        "fr": "La même facture allemande fictive XRechnung 3.0.2 encodée en UN/CEFACT CII D16B, utile pour comparer les deux syntaxes XRechnung."
+      },
+      "byte_size": 12960,
+      "sha256": "349f38e8aafb27ff6d293660c60e9c1cd17d41b88c0bdecdce0ff2c153bb8499",
+      "download_url": "https://xmlinvoiceconverter.com/downloads/sample-xrechnung-3.0.2-cii.xml",
+      "validator_url": "https://xmlinvoiceconverter.com/xrechnung-validator/?sample=xrechnung-3.0.2-cii",
+      "path": "samples/sample-xrechnung-3.0.2-cii.xml"
+    },
+    {
+      "id": "peppol-bis-3.0-ubl",
+      "filename": "sample-peppol-bis-3.0-ubl.xml",
+      "display_title": "Peppol BIS Billing 3.0 sample (UBL 2.1)",
+      "display_title_i18n": {
+        "en": "Peppol BIS Billing 3.0 sample (UBL 2.1)",
+        "de": "Peppol BIS Billing 3.0 Beispiel (UBL 2.1)",
+        "fr": "Exemple Peppol BIS Billing 3.0 (UBL 2.1)"
+      },
+      "standard": "Peppol BIS Billing",
+      "version": "3.0",
+      "profile": "Peppol BIS Billing 3.0",
+      "syntax": "UBL 2.1",
+      "media_type": "application/xml",
+      "specification_id": "urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:3.0",
+      "description": {
+        "en": "Cross-border Peppol BIS Billing 3.0 invoice from a fictional Dutch seller to a fictional Belgian buyer, using electronic address schemes 0088 and 0208 and reverse-charge VAT.",
+        "de": "Grenzüberschreitende Peppol-BIS-Billing-3.0-Rechnung eines fiktiven niederländischen Verkäufers an einen fiktiven belgischen Käufer, mit elektronischen Adressen nach den Schemata 0088 und 0208 und Steuerschuldnerschaft des Leistungsempfängers.",
+        "fr": "Facture transfrontalière Peppol BIS Billing 3.0 d’un vendeur néerlandais fictif à un acheteur belge fictif, avec des adresses électroniques 0088 et 0208 et une TVA autoliquidée."
+      },
+      "byte_size": 9518,
+      "sha256": "1bd99796ddb71420378a61c0835ed20b7ee170b3a892f8c8477405de344b7024",
+      "download_url": "https://xmlinvoiceconverter.com/downloads/sample-peppol-bis-3.0-ubl.xml",
+      "validator_url": "https://xmlinvoiceconverter.com/xrechnung-validator/?sample=peppol-bis-3.0-ubl",
+      "path": "samples/sample-peppol-bis-3.0-ubl.xml"
+    },
+    {
+      "id": "zugferd-2.3-en16931-cii",
+      "filename": "sample-zugferd-2.3-en16931-cii.xml",
+      "display_title": "ZUGFeRD 2.3 sample (EN 16931 CII)",
+      "display_title_i18n": {
+        "en": "ZUGFeRD 2.3 sample (EN 16931 CII)",
+        "de": "ZUGFeRD 2.3 Beispiel (EN 16931 CII)",
+        "fr": "Exemple ZUGFeRD 2.3 (EN 16931 CII)"
+      },
+      "standard": "ZUGFeRD",
+      "version": "2.3",
+      "profile": "EN 16931 (COMFORT)",
+      "syntax": "UN/CEFACT CII D16B",
+      "media_type": "application/xml",
+      "specification_id": "urn:cen.eu:en16931:2017",
+      "description": {
+        "en": "Standalone ZUGFeRD 2.3 XML invoice using the EN 16931 profile, between fictional German companies, with 19% VAT and SEPA credit transfer details.",
+        "de": "Eigenständige ZUGFeRD-2.3-XML-Rechnung im Profil EN 16931 zwischen fiktiven deutschen Unternehmen, mit 19 % Umsatzsteuer und Angaben zur SEPA-Überweisung.",
+        "fr": "Facture XML ZUGFeRD 2.3 autonome au profil EN 16931, entre entreprises allemandes fictives, avec une TVA de 19 % et les coordonnées d’un virement SEPA."
+      },
+      "byte_size": 10896,
+      "sha256": "e009f1118a7cf7d0889aa8186d564c8cd4cb1e9a970401bf6e872eef362e7d77",
+      "download_url": "https://xmlinvoiceconverter.com/downloads/sample-zugferd-2.3-en16931-cii.xml",
+      "validator_url": "https://xmlinvoiceconverter.com/xrechnung-validator/?sample=zugferd-2.3-en16931-cii",
+      "path": "samples/sample-zugferd-2.3-en16931-cii.xml"
+    },
+    {
+      "id": "factur-x-en16931-cii",
+      "filename": "sample-factur-x-en16931-cii.xml",
+      "display_title": "Factur-X sample (EN 16931 CII)",
+      "display_title_i18n": {
+        "en": "Factur-X sample (EN 16931 CII)",
+        "de": "Factur-X Beispiel (EN 16931 CII)",
+        "fr": "Exemple Factur-X (EN 16931 CII)"
+      },
+      "standard": "Factur-X",
+      "version": "1.0",
+      "profile": "EN 16931",
+      "syntax": "UN/CEFACT CII D16B",
+      "media_type": "application/xml",
+      "specification_id": "urn:cen.eu:en16931:2017",
+      "description": {
+        "en": "French Factur-X XML invoice using the EN 16931 profile, between fictional French companies, with French VAT identifiers, 20% VAT and SEPA payment details.",
+        "de": "Französische Factur-X-XML-Rechnung im Profil EN 16931 zwischen fiktiven französischen Unternehmen, mit französischen Umsatzsteuer-ID-Nummern, 20 % Umsatzsteuer und SEPA-Zahlungsdaten.",
+        "fr": "Facture XML française Factur-X au profil EN 16931 entre entreprises françaises fictives, avec numéros de TVA français, TVA à 20 % et coordonnées de paiement SEPA."
+      },
+      "byte_size": 12675,
+      "sha256": "55fd50045cfb7fa4589632be6aa62957bdfb163e02469f45cac0b0369d231a01",
+      "download_url": "https://xmlinvoiceconverter.com/downloads/sample-factur-x-en16931-cii.xml",
+      "validator_url": "https://xmlinvoiceconverter.com/xrechnung-validator/?sample=factur-x-en16931-cii",
+      "path": "samples/sample-factur-x-en16931-cii.xml"
+    },
+    {
+      "id": "zugferd-2.3-hybrid",
+      "filename": "sample-zugferd-2.3-hybrid.pdf",
+      "display_title": "ZUGFeRD 2.3 / Factur-X hybrid PDF sample",
+      "display_title_i18n": {
+        "en": "ZUGFeRD 2.3 / Factur-X hybrid PDF sample",
+        "de": "Hybride ZUGFeRD 2.3 / Factur-X PDF-Beispielrechnung",
+        "fr": "Exemple de facture hybride PDF ZUGFeRD 2.3 / Factur-X"
+      },
+      "standard": "ZUGFeRD / Factur-X",
+      "version": "2.3",
+      "profile": "EN 16931",
+      "syntax": "PDF/A-3 + CII D16B",
+      "media_type": "application/pdf",
+      "specification_id": "urn:cen.eu:en16931:2017",
+      "embedded_file": "factur-x.xml",
+      "description": {
+        "en": "Readable PDF/A-3b-style invoice for a fictional French transaction, with the EN 16931 CII invoice embedded as factur-x.xml. Extract the attachment to validate its XML.",
+        "de": "Lesbare Rechnung im PDF/A-3b-Stil für einen fiktiven französischen Geschäftsvorgang, mit der EN-16931-CII-Rechnung als eingebettete Datei factur-x.xml. Extrahieren Sie den Anhang, um das XML zu prüfen.",
+        "fr": "Facture PDF lisible de type PDF/A-3b pour une transaction française fictive, contenant la facture CII EN 16931 intégrée sous le nom factur-x.xml. Extrayez la pièce jointe pour valider son XML."
+      },
+      "byte_size": 51082,
+      "sha256": "ed23d7ecaf8d2f980f14c08f2cb45a3dc367d3fecc9665300c00dc71cf7afee8",
+      "download_url": "https://xmlinvoiceconverter.com/downloads/sample-zugferd-2.3-hybrid.pdf",
+      "validator_url": "https://xmlinvoiceconverter.com/xrechnung-validator/?sample=zugferd-2.3-hybrid",
+      "path": "samples/sample-zugferd-2.3-hybrid.pdf"
+    }
+  ]
+}
