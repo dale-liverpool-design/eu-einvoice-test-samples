@@ -1,27 +1,57 @@
 # EU e-invoice test samples
 
-A collection of European electronic invoices for testing parsers, validators and converters. It contains five XML invoices and one hybrid PDF covering **EN 16931**, **XRechnung 3.0.2** (UBL and CII), **Peppol BIS Billing 3.0**, **ZUGFeRD 2.3** and **Factur-X**.
+A collection of European electronic invoices for testing parsers, validators and converters. It contains seven XML documents and two hybrid PDFs, including credit notes, covering **EN 16931**, **XRechnung 3.0.2** (UBL and CII), **Peppol BIS Billing 3.0**, **ZUGFeRD 2.3** and **Factur-X**.
 
-> **Test data only.** All invoices use purely fictitious company data. The XML invoices, including the XML embedded in the hybrid PDF, pass official EN 16931 validation and, where applicable, the official XRechnung or Peppol validation rules for their own profile. Do not submit these files as real invoices or make payments based on them.
+> **Test data only.** All invoices use purely fictitious company data. The XML of all nine fixtures, including the XML embedded in the hybrid PDFs, passes the official OASIS UBL 2.1 or UN/CEFACT CII D16B XSD validation and validation by XML Invoice Converter for its own profile. Do not submit these files as real invoices or make payments based on them.
 
-Maintained by [XML Invoice Converter](https://xmlinvoiceconverter.com/). The same files are available from the [online sample library](https://xmlinvoiceconverter.com/samples/).
+Maintained by [XML Invoice Converter](https://xmlinvoiceconverter.com/). The original six invoice samples are also available from the [online sample library](https://xmlinvoiceconverter.com/samples/); the three newer files can be downloaded directly from this repository.
 
 ## Samples
 
-| Standard | Version and profile | Syntax | File | SHA-256 | Key features |
+Document type codes follow UN/CEFACT 1001: **380** is a commercial invoice and **381** is a credit note. For hybrid PDFs, the XSD applies to the embedded XML.
+
+| Filename | Standard / profile | Syntax | Document type | XSD schema | Description |
 |---|---|---|---|---|---|
-| XRechnung | 3.0.2 — XRechnung 3.0.2 (EN 16931 CIUS) | UBL 2.1 | [`samples/sample-xrechnung-3.0.2-ubl.xml`](samples/sample-xrechnung-3.0.2-ubl.xml) | `06ab2e166bc132585e19248eef44b0a22fb2a220a2bc337b533883a9d36af2ae` | Leitweg-ID `04011000-1234512345-06` in BT-10, seller contact, email endpoints, SEPA credit transfer, German VAT at 19% and 7% MwSt |
-| XRechnung | 3.0.2 — XRechnung 3.0.2 (EN 16931 CIUS) | UN/CEFACT CII D16B | [`samples/sample-xrechnung-3.0.2-cii.xml`](samples/sample-xrechnung-3.0.2-cii.xml) | `349f38e8aafb27ff6d293660c60e9c1cd17d41b88c0bdecdce0ff2c153bb8499` | Same German invoice as the XRechnung UBL sample, encoded as CII; Leitweg-ID and mixed 19% / 7% MwSt |
-| Peppol BIS Billing | 3.0 — Peppol BIS Billing 3.0 | UBL 2.1 | [`samples/sample-peppol-bis-3.0-ubl.xml`](samples/sample-peppol-bis-3.0-ubl.xml) | `1bd99796ddb71420378a61c0835ed20b7ee170b3a892f8c8477405de344b7024` | Cross-border invoice from the Netherlands to Belgium; seller EAS `0088` (GLN), buyer EAS `0208` (Belgian enterprise number); reverse-charge VAT category `AE` |
-| ZUGFeRD | 2.3 — EN 16931 (COMFORT) | UN/CEFACT CII D16B | [`samples/sample-zugferd-2.3-en16931-cii.xml`](samples/sample-zugferd-2.3-en16931-cii.xml) | `e009f1118a7cf7d0889aa8186d564c8cd4cb1e9a970401bf6e872eef362e7d77` | Standalone German CII invoice with a single VAT breakdown at 19% MwSt and SEPA credit transfer |
-| Factur-X | 1.0 — EN 16931 | UN/CEFACT CII D16B | [`samples/sample-factur-x-en16931-cii.xml`](samples/sample-factur-x-en16931-cii.xml) | `55fd50045cfb7fa4589632be6aa62957bdfb163e02469f45cac0b0369d231a01` | French domestic invoice; seller and buyer SIREN identifiers (scheme `0002`), French VAT IDs, 20% TVA, accented UTF-8 text |
-| ZUGFeRD / Factur-X | 2.3 — EN 16931 | PDF/A-3 + CII D16B | [`samples/sample-zugferd-2.3-hybrid.pdf`](samples/sample-zugferd-2.3-hybrid.pdf) | `ed23d7ecaf8d2f980f14c08f2cb45a3dc367d3fecc9665300c00dc71cf7afee8` | Readable PDF with the French EN 16931 CII invoice embedded as `factur-x.xml`; SIREN identifiers and 20% TVA |
+| [sample-xrechnung-3.0.2-ubl.xml](samples/sample-xrechnung-3.0.2-ubl.xml) | XRechnung 3.0.2 | UBL 2.1 | 380 (Invoice) | OASIS `UBL-Invoice-2.1.xsd` | German invoice with a Leitweg-ID and mixed 19% / 7% VAT. |
+| [sample-xrechnung-3.0.2-cii.xml](samples/sample-xrechnung-3.0.2-cii.xml) | XRechnung 3.0.2 | UN/CEFACT CII D16B | 380 (Invoice) | UN/CEFACT `CrossIndustryInvoice_100pD16B.xsd` | The same German XRechnung invoice encoded as CII. |
+| [sample-peppol-bis-3.0-ubl.xml](samples/sample-peppol-bis-3.0-ubl.xml) | Peppol BIS Billing 3.0 | UBL 2.1 | 380 (Invoice) | OASIS `UBL-Invoice-2.1.xsd` | Cross-border invoice from the Netherlands to Belgium with reverse-charge VAT. |
+| [sample-zugferd-2.3-en16931-cii.xml](samples/sample-zugferd-2.3-en16931-cii.xml) | ZUGFeRD 2.3 — EN 16931 | UN/CEFACT CII D16B | 380 (Invoice) | UN/CEFACT `CrossIndustryInvoice_100pD16B.xsd` | Standalone German invoice with 19% VAT and SEPA credit transfer. |
+| [sample-factur-x-en16931-cii.xml](samples/sample-factur-x-en16931-cii.xml) | Factur-X 1.0 — EN 16931 | UN/CEFACT CII D16B | 380 (Invoice) | UN/CEFACT `CrossIndustryInvoice_100pD16B.xsd` | French invoice with SIREN identifiers, 20% VAT and accented UTF-8 text. |
+| [sample-zugferd-2.3-hybrid.pdf](samples/sample-zugferd-2.3-hybrid.pdf) | ZUGFeRD 2.3 / Factur-X — EN 16931 | PDF/A-3 + CII D16B | 380 (Invoice) | UN/CEFACT `CrossIndustryInvoice_100pD16B.xsd` | Original hybrid PDF containing the French invoice as factur-x.xml. |
+| [sample-credit-note-381-ubl.xml](samples/sample-credit-note-381-ubl.xml) | XRechnung 3.0.2 | UBL 2.1 | 381 (Credit note) | OASIS `UBL-CreditNote-2.1.xsd` | Credit note generated by the v2.0 API, referencing preceding invoice ZF-2026-0001. |
+| [sample-credit-note-381-cii.xml](samples/sample-credit-note-381-cii.xml) | Factur-X 1.0 / ZUGFeRD 2.3 — EN 16931 | UN/CEFACT CII D16B | 381 (Credit note) | UN/CEFACT `CrossIndustryInvoice_100pD16B.xsd` | The same credit note generated by the v2.0 API as CII. |
+| [sample-factur-x-zugferd-2.3-pdfa3.pdf](samples/sample-factur-x-zugferd-2.3-pdfa3.pdf) | Factur-X 1.0 / ZUGFeRD 2.3 — EN 16931 | PDF/A-3 + CII D16B | 380 (Invoice) | UN/CEFACT `CrossIndustryInvoice_100pD16B.xsd` | Distinct German hybrid invoice generated by the v2.0 API; PDF post-processed for PDF/A-3b. |
+
+### Checksums
+
+| Filename | SHA-256 |
+|---|---|
+| [sample-xrechnung-3.0.2-ubl.xml](samples/sample-xrechnung-3.0.2-ubl.xml) | `06ab2e166bc132585e19248eef44b0a22fb2a220a2bc337b533883a9d36af2ae` |
+| [sample-xrechnung-3.0.2-cii.xml](samples/sample-xrechnung-3.0.2-cii.xml) | `349f38e8aafb27ff6d293660c60e9c1cd17d41b88c0bdecdce0ff2c153bb8499` |
+| [sample-peppol-bis-3.0-ubl.xml](samples/sample-peppol-bis-3.0-ubl.xml) | `1bd99796ddb71420378a61c0835ed20b7ee170b3a892f8c8477405de344b7024` |
+| [sample-zugferd-2.3-en16931-cii.xml](samples/sample-zugferd-2.3-en16931-cii.xml) | `e009f1118a7cf7d0889aa8186d564c8cd4cb1e9a970401bf6e872eef362e7d77` |
+| [sample-factur-x-en16931-cii.xml](samples/sample-factur-x-en16931-cii.xml) | `55fd50045cfb7fa4589632be6aa62957bdfb163e02469f45cac0b0369d231a01` |
+| [sample-zugferd-2.3-hybrid.pdf](samples/sample-zugferd-2.3-hybrid.pdf) | `ed23d7ecaf8d2f980f14c08f2cb45a3dc367d3fecc9665300c00dc71cf7afee8` |
+| [sample-credit-note-381-ubl.xml](samples/sample-credit-note-381-ubl.xml) | `a8cf49d083732b76f038a7210c83f8864f846451fd62129281947df64a7d96f4` |
+| [sample-credit-note-381-cii.xml](samples/sample-credit-note-381-cii.xml) | `683383c722bdcbd586ce00543e0799267dce9807bd4a7237e6ef220fff6c30d6` |
+| [sample-factur-x-zugferd-2.3-pdfa3.pdf](samples/sample-factur-x-zugferd-2.3-pdfa3.pdf) | `c0fd7774f9cfde2a2d92d2ecfa7cd89cb5402cd07bc83ac02265e51a0b3bc5a2` |
+
+### Additional details for the original invoices
+
+| File | Key features |
+|---|---|
+| [`samples/sample-xrechnung-3.0.2-ubl.xml`](samples/sample-xrechnung-3.0.2-ubl.xml) | Leitweg-ID `04011000-1234512345-06` in BT-10, seller contact, email endpoints, SEPA credit transfer, German VAT at 19% and 7% MwSt |
+| [`samples/sample-xrechnung-3.0.2-cii.xml`](samples/sample-xrechnung-3.0.2-cii.xml) | Same German invoice as the XRechnung UBL sample, encoded as CII; Leitweg-ID and mixed 19% / 7% MwSt |
+| [`samples/sample-peppol-bis-3.0-ubl.xml`](samples/sample-peppol-bis-3.0-ubl.xml) | Cross-border invoice from the Netherlands to Belgium; seller EAS `0088` (GLN), buyer EAS `0208` (Belgian enterprise number); reverse-charge VAT category `AE` |
+| [`samples/sample-zugferd-2.3-en16931-cii.xml`](samples/sample-zugferd-2.3-en16931-cii.xml) | Standalone German CII invoice with a single VAT breakdown at 19% MwSt and SEPA credit transfer |
+| [`samples/sample-factur-x-en16931-cii.xml`](samples/sample-factur-x-en16931-cii.xml) | French domestic invoice; seller and buyer SIREN identifiers (scheme `0002`), French VAT IDs, 20% TVA, accented UTF-8 text |
+| [`samples/sample-zugferd-2.3-hybrid.pdf`](samples/sample-zugferd-2.3-hybrid.pdf) | Readable PDF with the French EN 16931 CII invoice embedded as `factur-x.xml`; SIREN identifiers and 20% TVA |
 
 Byte sizes, specification identifiers and descriptions in English, German and French are recorded in [`samples-manifest.json`](samples-manifest.json).
 
 ### Expected totals
 
-All amounts are in EUR.
+All amounts are in EUR. Credit note amounts are expressed as positive values; the document type code 381 identifies them as credits.
 
 | File | Net | VAT | Gross / payable |
 |---|---:|---:|---:|
@@ -31,6 +61,9 @@ All amounts are in EUR.
 | [`sample-zugferd-2.3-en16931-cii.xml`](samples/sample-zugferd-2.3-en16931-cii.xml) | 1000.00 | 190.00 | 1190.00 |
 | [`sample-factur-x-en16931-cii.xml`](samples/sample-factur-x-en16931-cii.xml) | 1000.00 | 200.00 | 1200.00 |
 | [`sample-zugferd-2.3-hybrid.pdf`](samples/sample-zugferd-2.3-hybrid.pdf) | 1000.00 | 200.00 | 1200.00 |
+| [`sample-credit-note-381-ubl.xml`](samples/sample-credit-note-381-ubl.xml) | 200.00 | 38.00 | 238.00 |
+| [`sample-credit-note-381-cii.xml`](samples/sample-credit-note-381-cii.xml) | 200.00 | 38.00 | 238.00 |
+| [`sample-factur-x-zugferd-2.3-pdfa3.pdf`](samples/sample-factur-x-zugferd-2.3-pdfa3.pdf) | 500.00 | 95.00 | 595.00 |
 
 ### Notes on individual files
 
@@ -38,6 +71,8 @@ All amounts are in EUR.
 - **Peppol:** The Dutch seller uses electronic address scheme `0088` and the Belgian buyer uses `0208`. See the [Peppol EAS endpoint ID guide](https://xmlinvoiceconverter.com/guides/peppol-eas-endpoint-ids/) for these and other schemes.
 - **Factur-X:** The French files identify both parties by SIREN. They do not contain a 14-digit SIRET.
 - **Hybrid PDF:** The PDF is built in the style of PDF/A-3b and contains an embedded `factur-x.xml` attachment. The embedded XML has been validated; the PDF itself has not been certified with a PDF/A checker such as veraPDF. The embedded XML represents the same French transaction as the standalone Factur-X XML file but is not byte-identical to it.
+- **Credit notes:** The two credit note files describe the same document, `CN-2026-0001`, between the fictional companies Muster GmbH and Example AG. Both use positive amounts and refer to preceding invoice `ZF-2026-0001` (BT-25). The UBL file uses the `CreditNote` root element and the XRechnung 3.0.2 profile; the CII file uses the generic EN 16931 profile for Factur-X and ZUGFeRD 2.3.
+- **New Factur-X hybrid PDF:** [`sample-factur-x-zugferd-2.3-pdfa3.pdf`](samples/sample-factur-x-zugferd-2.3-pdfa3.pdf) contains a separate German invoice, `FX-2026-0002`. It was generated by the live XML Invoice Converter v2.0 API and then post-processed locally with embedded fonts, an sRGB output intent and PDF/A-3b / Factur-X metadata. The embedded `factur-x.xml` is unchanged from the API response. The original hybrid PDF remains available under its original filename.
 - **Profiles:** Validate each file against its own profile. A generic EN 16931 invoice is not necessarily a valid XRechnung, and an XRechnung does not necessarily satisfy every Peppol rule.
 
 ## Quick start
@@ -64,6 +99,34 @@ for sample in manifest["samples"]:
     print("OK", sample["path"])
 PY
 ```
+
+### Verify XML against official XSD schemas
+
+Install lxml with `python3 -m pip install lxml`. Download the OASIS UBL 2.1 schemas and the UN/CEFACT Cross Industry Invoice D16B schemas together with the files they import. Save this script as `check_xsd.py`:
+
+```python
+import sys
+from lxml import etree
+
+xml_path, xsd_path = sys.argv[1:3]
+parser = etree.XMLParser(resolve_entities=False, no_network=True)
+schema = etree.XMLSchema(etree.parse(xsd_path))
+document = etree.parse(xml_path, parser)
+if not schema.validate(document):
+    for error in schema.error_log:
+        print(error)
+    sys.exit(1)
+print("XSD valid:", xml_path)
+```
+
+Run, for example:
+
+```bash
+python3 check_xsd.py samples/sample-credit-note-381-ubl.xml /path/to/ubl/maindoc/UBL-CreditNote-2.1.xsd
+python3 check_xsd.py samples/sample-credit-note-381-cii.xml /path/to/CrossIndustryInvoice_100pD16B.xsd
+```
+
+XSD validation checks the XML structure. Use an EN 16931 validator as well to check business rules and profile-specific requirements.
 
 ### Validate from the command line with curl
 
@@ -116,7 +179,13 @@ jq -Rs '{xml: ., format: "zugferd"}' samples/sample-xrechnung-3.0.2-ubl.xml |
   jq -r '.xml' > /tmp/converted.xml
 ```
 
-Supported `format` values are `xrechnung`, `peppol`, `zugferd` and `factur-x`. Conversions count against the service's conversion allowance. Check the converted document before using it. See the [API documentation](https://xmlinvoiceconverter.com/api-docs/) for the full request and response contract.
+Supported `format` values are `xrechnung`, `xrechnung-ubl`, `xrechnung-cii`, `peppol`, `peppol-ubl`, `zugferd`, `zugferd-cii`, `factur-x` and `factur-x-cii`. For a hybrid PDF, send a structured `invoice` with `factur-x-cii` or `zugferd-cii` and set `outputHybridPdf` to `true`; the response contains the PDF as Base64 in `hybridPdfBase64`. Conversions count against the service's conversion allowance. Check the converted document before using it. See the [API documentation](https://xmlinvoiceconverter.com/api-docs/) for the full request and response contract.
+
+### Try the online tools and REST API
+
+- Validate general invoices and credit notes with the [EN 16931 validator](https://xmlinvoiceconverter.com/en16931-validator/), or check German documents with the [XRechnung validator](https://xmlinvoiceconverter.com/xrechnung-validator/).
+- Create invoices and credit notes or convert between supported formats with the [online converter](https://xmlinvoiceconverter.com/).
+- Automate validation and conversion using the [JSON REST API documentation](https://xmlinvoiceconverter.com/api-docs/).
 
 ### Validate online
 
@@ -135,6 +204,7 @@ To create or convert an invoice in the browser, use the [XML Invoice Converter h
 
 - Parse every XML file and compare the resulting totals with the table above.
 - Check that your UBL and CII readers return equivalent values for the two XRechnung files.
+- Check that your UBL and CII readers recognise document type `381` and read both credit notes equivalently.
 - Extract the PDF attachment and confirm that its filename is `factur-x.xml`.
 - Preserve UTF-8 characters such as those in the French company names.
 - Create negative tests by copying a file and removing or changing one field, for example the Leitweg-ID in `cbc:BuyerReference` or one of the document totals. Keep the original files unchanged so their checksums remain valid.
@@ -175,7 +245,7 @@ To create or convert an invoice in the browser, use the [XML Invoice Converter h
 
 ## Disclaimer
 
-XML Invoice Converter is an independent conversion and validation tool. It is not a Peppol Access Point, a certified French platform (PDP / plateforme agréée), or a tax or legal adviser, and it is not affiliated with the organisations that maintain these standards. Always verify invoice output before submitting it.
+XML Invoice Converter is an independent EN 16931 validator and converter, supporting XRechnung, ZUGFeRD, Factur-X and Peppol BIS. It is not a Peppol Access Point, a certified French platform (PDP / plateforme agréée), or a tax or legal adviser, and it is not affiliated with the organisations that maintain these standards. All files in this repository contain fictitious test data only. Do not submit them as real invoices or credit notes, and do not make payments to them. Always verify invoice output before submitting it.
 
 ## License
 
